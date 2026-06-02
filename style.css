@@ -1,0 +1,484 @@
+@import url("https://fonts.googleapis.com/css2?family=Passion+One:wght@400;700;900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* ==========================================================================
+    NAVBAR
+   ========================================================================== */
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background-color: #fff;
+  padding: 15px 5%;
+  background-color: #fff;
+}
+
+.logo {
+  height: 75px;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-bar {
+  display: flex;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-bar a {
+  text-decoration: none; /* Quita el subrayado azul */
+  color: #333; /* Color oscuro para los textos */
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.nav-bar li button {
+  background-color: #58da58;
+  border-radius: 20px;
+  font-size: 1.5rem;
+  display: flex;
+}
+
+.btn-contactanos {
+  background-color: #4ade80; /* El verde brillante de tu imagen */
+  color: #000; /* Texto negro */
+  text-decoration: none;
+  padding: 10px 25px;
+  border-radius: 20px; /* Bordes completamente redondeados */
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn-contactanos:hover {
+  background-color: #22c55e;
+}
+
+/* ==========================================================================
+    MENU DESPLEGABLE
+   ========================================================================== */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+}
+.menu-toggle span {
+  width: 30px;
+  height: 3px;
+  background-color: #333;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  nav {
+    position: relative;
+  }
+
+  /* Muestra la hamburguesa en pantallas chicas */
+  .menu-toggle {
+    display: flex;
+    z-index: 10;
+  }
+
+  /* Ocultamos el botón "Ubícanos" original en móvil para que no estorbe */
+  nav .btn-contactanos {
+    display: none;
+  }
+
+  /* Diseño del menú desplegable vertical */
+  .nav-bar {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+    padding: 20px 0;
+    gap: 20px;
+    text-align: center;
+
+    /* Efecto oculto inicial */
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  /* Clase que activa JavaScript */
+  .nav-bar.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* ANIMACIÓN DE LAS LÍNEAS A 'X' */
+  .menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -7px);
+  }
+}
+/* ==========================================================================
+    HERO INICIO
+   ========================================================================== */
+
+.hero-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 7%;
+  gap: 50px;
+}
+
+.hero-contenido {
+  flex: 1; /*hace que se particione en 50 50   */
+  max-width: 550px; /*que no se pase de 550 px */
+}
+
+.hero-inicio h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+}
+.hero-inicio h1 .destacado { 
+  display: inline-block;
+  position: relative;
+}
+
+/* El elemento "after" es el que escribirá y cambiará las palabras */
+.hero-inicio h1 .destacado::after {
+  content: "productividad"; /* Palabra inicial por defecto */
+  background: linear-gradient(90deg, #4ade80, #38bdf8); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+  
+  /* Activamos la animación de 9 segundos para dar tiempo de lectura */
+  animation: animarPalabrasFigma 9s infinite ease-in-out;
+}
+
+/* Lógica exacta del cambio de texto y desvanecimiento */
+@keyframes animarPalabrasFigma {
+  /* --- PALABRA 1: productividad (0% al 30%) --- */
+  0%, 25% {
+    content: "productividad";
+    opacity: 1;
+  }
+  28%, 32% {
+    opacity: 0; /* Se desvanece para cambiar limpia la palabra */
+  }
+
+  /* --- PALABRA 2: conectividad (33% al 63%) --- */
+  33%, 58% {
+    content: "conectividad";
+    opacity: 1;
+  }
+  61%, 65% {
+    opacity: 0;
+  }
+
+  /* --- PALABRA 3: eficiencia (66% al 96%) --- */
+  66%, 91% {
+    content: "eficiencia";
+    opacity: 1;
+  }
+  94%, 99% {
+    opacity: 0;
+  }
+  100% {
+    content: "productividad";
+    opacity: 1;
+  }
+}
+
+.typed-cursor {
+  display: none !important;
+}
+
+.hero-contenido p {
+  margin-top: 25px;
+  margin-bottom: 35px;
+  color: #4b5563;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.btn-productos {
+  display: inline-block;
+  background-color: #4ade80;
+  color: #fff;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(74, 222, 128, 0.4);
+  transition: all 0.3 ease;
+}
+
+.btn-productos:hover {
+  background-color: #22c55e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.6);
+}
+
+.hero-imagen {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-imagen img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 768px) {
+  .hero-inicio {
+    flex-direction: column; /* Cambia de filas a columnas (Imagen arriba, texto abajo) */
+    text-align: center; /* Centra todos los textos en el celular */
+    padding: 40px 20px;
+    gap: 30px; /* Reduce el espacio intermedio */
+  }
+}
+
+/* ==========================================================================
+    SERVICIOS
+   ========================================================================== */
+.card-principal {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  background-color: #f5f0f0;
+}
+
+.servicios-section {
+  background-color: #f7f4eb;
+}
+
+.servicios-section {
+  background-color: #f5f0f0;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.seccion-titulo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #000;
+  margin-bottom: 40px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.seccion-titulo .destacado {
+  background: linear-gradient(90deg, #4ade80, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+.cards-contenedor {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 40px;
+  width: 320px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-12px); /* Eleva la tarjeta 10 píxeles hacia arriba */
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12); /* Hace la sombra más grande y suave */
+  border-color: #b0b0b0; /* Oscurece un poco el borde para dar más definición */
+  cursor: pointer; /* Cambia el cursor a una mano interactiva */
+}
+
+.tarjeta-img-contenedor {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.tarjeta-img-contenedor img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.tajeta-linea {
+  width: 85%;
+  height: 1px;
+  background-color: #b0b0b0;
+  margin: 15px 0 20px 0;
+}
+
+.tarjeta-texto {
+  font-size: 1rem;
+  color: #333333;
+  line-height: 1.5;
+  padding: 0 10px;
+  text-align: center;
+}
+
+/* ==========================================================================
+    NOSOTROS
+   ========================================================================== */
+
+.nosotros-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* ESTO LOGRA EL EFECTO DE TU MODELO */
+  max-width: 1200px; /* Limita el ancho máximo igual que en tu ejemplo */
+  margin: 0 auto; /* Centra todo el bloque completo en la pantalla */
+
+  padding: 60px 20px; /* Coloca un colchón interno para que no pegue al borde */
+  gap: 60px; /* Distancia exacta entre la imagen y el texto */
+}
+
+/* Columna Izquierda (Imagen) */
+.nosotros-imagen {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-right: 40px; /* Espacio entre la imagen y el texto, ajusta según tu diseño */
+}
+
+.nosotros-imagen img {
+  width: 100%;
+  max-width: 500px; /* Tamaño ideal para que se vea nítida como en tu ejemplo */
+  height: auto;
+  object-fit: contain;
+}
+
+/* Columna Derecha (Texto) */
+.nosotros-contenido {
+  flex: 1;
+}
+
+.nosotros-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 7%;
+  gap: 50px;
+}
+
+.nosotros-inicio h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+  text-align: center;
+}
+
+.nosotros-contenido h1 .destacado { 
+  display: inline-block; 
+  position: relative;
+}
+
+/* Pseudo-elemento que inyectará las tres frases conectoras */
+.nosotros-contenido h1 .destacado::after {
+  content: "visión de futuro"; /* Frase inicial por defecto */
+  background: linear-gradient(90deg, #4ade80, #38bdf8); 
+  -webkit-background-clip: text; 
+  background-clip: text; 
+  -webkit-text-fill-color: transparent; 
+  
+  /* Animación fluida de 9 segundos */
+  animation: animarNosotrosFigma 9s infinite ease-in-out;
+}
+
+/* Lógica de cambio de texto para la Opción 2 */
+@keyframes animarNosotrosFigma {
+  /* --- FRASE 1: visión de futuro (0% al 30%) --- */
+  0%, 25% {
+    content: "visión de futuro";
+    opacity: 1;
+  }
+  28%, 32% {
+    opacity: 0; /* Desvanecido de transición para el cambio */
+  }
+
+  /* --- FRASE 2: la mejor calidad (33% al 63%) --- */
+  33%, 58% {
+    content: "la mejor calidad";
+    opacity: 1;
+  }
+  61%, 65% {
+    opacity: 0;
+  }
+
+  /* --- FRASE 3: nuestra tradición (66% al 96%) --- */
+  66%, 91% {
+    content: "nuestra tradición";
+    opacity: 1;
+  }
+  94%, 99% {
+    opacity: 0;
+  }
+  100% {
+    content: "visión de futuro";
+    opacity: 1;
+  }
+}
+
+.nosotros-contenido p {
+  margin-top: 25px;
+  margin-bottom: 35px;
+  color: #4b5563;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .nosotros-inicio {
+    flex-direction: column; /* Cambia de filas a columnas (Imagen arriba, texto abajo) */
+    text-align: center; /* Centra todos los textos en el celular */
+    padding: 40px 20px;
+    gap: 30px; /* Reduce el espacio intermedio */
+  }
+}
